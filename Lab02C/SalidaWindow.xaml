@@ -1,0 +1,93 @@
+﻿<Window x:Class="Lab02C.SalidaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab02C"
+        mc:Ignorable="d"
+        Title="VentanaSalidas" Height="450" Width="800">
+    <Grid Background="#f9fafb" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== FORMULARIO ===== -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Tipo Documento -->
+            <StackPanel Grid.Column="0" Margin="5">
+                <TextBlock Text="Tipo Documento:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtTipoDocumento" />
+            </StackPanel>
+
+            <!-- Número Documento -->
+            <StackPanel Grid.Column="1" Margin="5">
+                <TextBlock Text="Número Documento:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtNumeroDocumento" />
+            </StackPanel>
+
+            <!-- Peso -->
+            <StackPanel Grid.Column="0" Margin="5,50,5,0">
+                <TextBlock Text="Peso:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtPeso" />
+            </StackPanel>
+
+            <!-- Tipo Auto -->
+            <StackPanel Grid.Column="1" Margin="5,50,5,0">
+                <TextBlock Text="Tipo Auto:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtTipoAuto" />
+            </StackPanel>
+
+            <!-- Nombre Transportista -->
+            <StackPanel Grid.Column="0" Margin="5,100,5,0">
+                <TextBlock Text="Nombre Transportista:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtTransportista" />
+            </StackPanel>
+
+            <!-- Fecha y Hora -->
+            <StackPanel Grid.Column="1" Margin="5,100,5,0">
+                <TextBlock Text="Fecha y Hora:" Margin="0,0,0,5"/>
+                <DatePicker x:Name="dpFecha" />
+            </StackPanel>
+
+            <!-- Peso de Ingreso -->
+            <StackPanel Grid.Column="0" Margin="5,150,5,0">
+                <TextBlock Text="Peso de Ingreso:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtPesoIngreso" />
+            </StackPanel>
+
+            <!-- Peso de Salida -->
+            <StackPanel Grid.Column="1" Margin="5,150,5,0">
+                <TextBlock Text="Peso de Salida:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtPesoSalida" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== BOTÓN GUARDAR ===== -->
+        <Button Grid.Row="1" Content="Guardar" Height="40" Width="120"
+                HorizontalAlignment="Left" Margin="5"
+                Background="#2563eb" Foreground="White" FontWeight="Bold"
+                Click="Guardar_Click"/>
+
+        <!-- ===== LISTA ===== -->
+        <DataGrid Grid.Row="2" x:Name="dgSalidas" AutoGenerateColumns="False" Margin="0,10,0,0"
+                  CanUserAddRows="False" HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Tipo Doc" Binding="{Binding TipoDocumento}" Width="*"/>
+                <DataGridTextColumn Header="Número Doc" Binding="{Binding NumeroDocumento}" Width="*"/>
+                <DataGridTextColumn Header="Peso" Binding="{Binding Peso}" Width="*"/>
+                <DataGridTextColumn Header="Tipo Auto" Binding="{Binding TipoAuto}" Width="*"/>
+                <DataGridTextColumn Header="Transportista" Binding="{Binding Transportista}" Width="*"/>
+                <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha}" Width="*"/>
+                <DataGridTextColumn Header="Peso Ingreso" Binding="{Binding PesoIngreso}" Width="*"/>
+                <DataGridTextColumn Header="Peso Salida" Binding="{Binding PesoSalida}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
